@@ -1,0 +1,10 @@
+{
+    "b0": -5.0,
+    "b_age": 0.05,
+    "b_bmi": 0.1,
+    "b_smoker": 1.5,
+    "b_exercise": -0.2,
+    "b_familyHistory": 1.0,
+    "b_cholesterol": 0.02,
+    "b_diet": -0.5
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Health Risk Predictor</title>
+    <!-- We link to our external stylesheet for styling -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-200">Advanced Health Risk Predictor</h1>
+        <p class="text-center text-gray-400 mb-8">Enter your health data to see a simulated risk prediction. This is a prototype and not a medical tool.</p>
+        
+
+        <form id="riskForm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                <div class="form-group">
+                    <label for="age" class="form-label">Age</label>
+                    <input type="number" id="age" name="age" class="form-input" placeholder="e.g., 45" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="bmi" class="form-label">BMI ($kg/m^2$)</label>
+                    <input type="number" id="bmi" name="bmi" class="form-input" placeholder="e.g., 25.5" step="0.1" min="10" required>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                <div class="form-group">
+                    <label for="smoker" class="form-label">Are you a smoker?</label>
+                    <div class="relative">
+                        <select id="smoker" name="smoker" class="form-input form-select" required>
+                            <option value="">Select...</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="exercise" class="form-label">Weekly Exercise (hours)</label>
+                    <input type="number" id="exercise" name="exercise" class="form-input" placeholder="e.g., 5" min="0" required>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                <div class="form-group">
+                    <label for="familyHistory" class="form-label">Family History of Heart Disease</label>
+                    <div class="relative">
+                        <select id="familyHistory" name="familyHistory" class="form-input form-select" required>
+                            <option value="">Select...</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cholesterol" class="form-label">Cholesterol Level ($mg/dL$)</label>
+                    <input type="number" id="cholesterol" name="cholesterol" class="form-input" placeholder="e.g., 200" min="100" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="diet" class="form-label">Diet Quality (1-5, 5=Excellent)</label>
+                <input type="number" id="diet" name="diet" class="form-input" placeholder="e.g., 4" min="1" max="5" required>
+            </div>
+
+            <button type="submit" class="btn">Calculate Risk</button>
+        </form>
+
+        <div id="resultsSection" class="results-section">
+            <h2 class="text-2xl font-bold text-center mb-4 text-gray-200">Your Predicted Risk</h2>
+            <div class="risk-bar">
+                <div id="riskLevelBar" class="risk-level"></div>
+            </div>
+            <p id="riskMessage" class="risk-message"></p>
+        </div>
+    </div>
+
+    <div id="disclaimerModal" class="modal open">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-4">Disclaimer</h3>
+            <p>This is a simulated health risk predictor for educational and research purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Consult with a qualified healthcare provider for any health concerns.</p>
+            <button id="closeModalBtn" class="btn mt-6">I Understand</button>
+        </div>
+    </div>
+    
+    <!-- We link to our external JavaScript for functionality -->
+    <script src="app.js"></script>
+</body>
+</html>
